@@ -3,6 +3,7 @@ import 'package:quotes_app/core/theme/app_color.dart';
 import 'package:quotes_app/core/widgets/my_app_bar.dart';
 import 'package:quotes_app/core/widgets/my_buttont.dart';
 import 'package:quotes_app/core/widgets/my_text_feild.dart';
+import 'package:quotes_app/view/add_new_quote_page/widgets/upper_part_widget.dart';
 
 class AddNewQuotePage extends StatelessWidget {
   const AddNewQuotePage({super.key});
@@ -58,36 +59,6 @@ class AddNewQuotePage extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class UpperPartWidget extends StatelessWidget {
-  const UpperPartWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          "Share some wisdom",
-          style: TextStyle(
-            color: AppColor.primaryColor,
-            fontSize: 34,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(
-          "Contribute to the daily inspiration feed.",
-          style: TextStyle(
-            color: AppColor.grayColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-
-        SizedBox(height: 20),
-      ],
     );
   }
 }
