@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:quotes_app/core/theme/app_color.dart';
 import 'package:quotes_app/core/util/constant.dart';
+import 'package:quotes_app/data/model/quote_model.dart';
 
 class QuoteCardWidget extends StatelessWidget {
-  const QuoteCardWidget({super.key, required this.index});
-  final int index;
+  const QuoteCardWidget({super.key, required this.img, required this.quote});
+  final bool img;
+  final QuoteModel quote;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +20,7 @@ class QuoteCardWidget extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          if (index % 2 == 0)
+          if (img)
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
 
@@ -35,16 +37,14 @@ class QuoteCardWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  '"If someone betrays you once, it\'s their fault; if they betray you twice, it\'s your fault."',
+                  '${quote.content}',
 
                   maxLines: 3,
 
                   overflow: TextOverflow.ellipsis,
 
                   style: TextStyle(
-                    color: index % 2 != 0
-                        ? AppColor.primaryColor
-                        : Colors.white,
+                    color: !img ? AppColor.primaryColor : Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -53,13 +53,13 @@ class QuoteCardWidget extends StatelessWidget {
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width,
                   child: Text(
-                    "- Invalid faker method",
+                    "- ${quote.author}",
 
                     maxLines: 1,
                     textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: index % 2 != 0
+                      color: !img
                           ? AppColor.grayColor
                           : Colors.white.withValues(alpha: 0.8),
                       fontSize: 16,
@@ -80,26 +80,23 @@ class QuoteCardWidget extends StatelessWidget {
             ),
           ),
 
-          if (index % 2 != 0)
-            Positioned(
-              top: 16,
-              left: 16,
-              child: Text(
-                '"',
+          Positioned(
+            top: 16,
+            left: 16,
+            child: Text(
+              '"',
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
 
-                maxLines: 3,
-
-                overflow: TextOverflow.ellipsis,
-
-                style: TextStyle(
-                  color: index % 2 != 0
-                      ? AppColor.primaryColor.withValues(alpha: 0.3)
-                      : Colors.white,
-                  fontSize: 50,
-                  fontWeight: FontWeight.bold,
-                ),
+              style: TextStyle(
+                color: !img
+                    ? AppColor.primaryColor.withValues(alpha: 0.3)
+                    : Colors.white,
+                fontSize: 50,
+                fontWeight: FontWeight.bold,
               ),
             ),
+          ),
         ],
       ),
     );

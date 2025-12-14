@@ -33,10 +33,18 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   cached_network_image:
+  json_annotation:
+  dio:
+  fpdart:
+  flutter_bloc:
+  get_it:
+  equatable:
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  json_serializable:
+  build_runner:
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

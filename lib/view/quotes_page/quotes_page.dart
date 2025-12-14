@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quotes_app/core/theme/app_color.dart';
+import 'package:quotes_app/core/widgets/loader.dart';
 import 'package:quotes_app/core/widgets/my_app_bar.dart';
 import 'package:quotes_app/view/quotes_page/widgets/add_new_quote_button_widget.dart';
-import 'package:quotes_app/view/quotes_page/quote_card_widget.dart';
+import 'package:quotes_app/view/quotes_page/widgets/quote_card_widget.dart';
+import 'package:quotes_app/viewmodel/quotes_view_model/quotes_cubit.dart';
 
 class QuotesPage extends StatelessWidget {
   const QuotesPage({super.key});
@@ -26,10 +29,19 @@ class QuotesPage extends StatelessWidget {
       floatingActionButton: AddNewQuoteButtonWidget(),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: ListView.builder(
-          itemCount: 10,
-          itemBuilder: (context, index) {
-            return QuoteCardWidget(index: index);
+        child: BlocBuilder<QuotesCubit, QuotesState>(
+          builder: (context, state) {
+            return state is QuotesLoadedState
+                ? ListView.builder(
+                    itemCount: state.quotes.length,
+                    itemBuilder: (context, index) {
+                      return QuoteCardWidget(
+                        img: (index % 2 == 0),
+                        quote: state.quotes[index],
+                      );
+                    },
+                  )
+                : loader();
           },
         ),
       ),

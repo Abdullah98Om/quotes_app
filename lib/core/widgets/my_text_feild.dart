@@ -9,12 +9,14 @@ class MyTextFormField extends StatelessWidget {
     this.icon,
     this.maxLines,
     this.title,
+    this.textEditingController,
   });
 
   final String? hint, title;
   final TextDirection textDirection;
   final IconData? icon;
   final int? maxLines;
+  final TextEditingController? textEditingController;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,7 @@ class MyTextFormField extends StatelessWidget {
           child: TextFormField(
             cursorColor: Theme.of(context).colorScheme.secondary,
             textDirection: textDirection,
+            controller: textEditingController,
             maxLines: maxLines,
             style: TextStyle(
               decoration: TextDecoration.none,
