@@ -9,7 +9,7 @@ class AppTheme {
     colorScheme: const ColorScheme.light(
       surface: AppColor.grayColor,
       primary: AppColor.primaryColor,
-      secondary: AppColor.secondryColor,
+      secondary: AppColor.secondaryColor,
     ),
     scaffoldBackgroundColor: AppColor.backgroundColor,
     appBarTheme: const AppBarTheme(
@@ -19,7 +19,7 @@ class AppTheme {
       centerTitle: true,
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: AppColor.secondryColor,
+      backgroundColor: AppColor.secondaryColor,
       foregroundColor: Colors.white,
       shape: CircleBorder(),
     ),

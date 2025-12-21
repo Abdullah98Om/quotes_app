@@ -8,7 +8,7 @@ class AddNewQuoteButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      backgroundColor: AppColor.secondryColor,
+      backgroundColor: AppColor.secondaryColor,
       child: Icon(Icons.add, size: 30, color: Colors.white),
       onPressed: () {
         Navigator.pushNamed(context, RoutesName.addNewQuotePage);

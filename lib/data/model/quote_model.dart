@@ -1,20 +1,22 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:uuid/uuid.dart';
 
 part 'quote_model.g.dart';
 
 @JsonSerializable()
 class QuoteModel {
   QuoteModel({
-    required this.createdAt,
+    DateTime? createdAt,
     required this.author,
     required this.content,
-    required this.id,
-  });
+    String? id,
+  }) : createdAt = createdAt ?? DateTime.now(),
+       id = id ?? const Uuid().v4();
 
-  final DateTime? createdAt;
-  final String? author;
-  final String? content;
-  final String? id;
+  final DateTime createdAt;
+  final String author;
+  final String content;
+  final String id;
 
   QuoteModel copyWith({
     DateTime? createdAt,

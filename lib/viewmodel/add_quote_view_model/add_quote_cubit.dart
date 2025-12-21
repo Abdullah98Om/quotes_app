@@ -10,12 +10,19 @@ class AddQuoteCubit extends Cubit<AddQuoteState> {
   AddQuoteCubit(this._quotesService) : super(AddQuoteInitialState());
 
   void craeteNewQuote({required String content, required String author}) async {
-    final quote = QuoteModel(
-      createdAt: DateTime.now(),
-      content: content,
-      author: author,
-      id: null,
-    );
+    final trimmedContent = content.trim();
+    final trimmedAuthor = author.trim();
+
+    if (trimmedContent.isEmpty) {
+      emit(const AddQuoteErrorState(error: 'Quote content cannot be empty'));
+      return;
+    }
+
+    if (trimmedAuthor.isEmpty) {
+      emit(const AddQuoteErrorState(error: 'Author name cannot be empty'));
+      return;
+    }
+    final quote = QuoteModel(content: trimmedContent, author: trimmedAuthor);
     emit(AddQuoteLoadingState());
     final response = await _quotesService.createNewQuote(quote);
 

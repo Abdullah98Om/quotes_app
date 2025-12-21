@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quotes_app/core/di/dependancy_injection.dart';
+import 'package:quotes_app/core/di/dependency_injection.dart';
 import 'package:quotes_app/core/theme/app_color.dart';
 import 'package:quotes_app/core/widgets/my_app_bar.dart';
 import 'package:quotes_app/view/add_new_quote_page/widgets/form_widget.dart';
@@ -16,13 +16,12 @@ class AddNewQuotePage extends StatefulWidget {
 }
 
 class _AddNewQuotePageState extends State<AddNewQuotePage> {
-  late final TextEditingController contentController;
-  late final TextEditingController authorController;
+  late final TextEditingController contentController = TextEditingController();
+  late final TextEditingController authorController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
-    contentController = TextEditingController();
-    authorController = TextEditingController();
   }
 
   @override
@@ -45,7 +44,7 @@ class _AddNewQuotePageState extends State<AddNewQuotePage> {
               child: Text(
                 "Save",
                 style: TextStyle(
-                  color: AppColor.secondryColor,
+                  color: AppColor.secondaryColor,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),

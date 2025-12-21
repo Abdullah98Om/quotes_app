@@ -6,7 +6,7 @@ class MyButtont extends StatelessWidget {
   const MyButtont({
     super.key,
     this.name,
-    this.color = AppColor.secondryColor,
+    this.color = AppColor.secondaryColor,
     this.icon,
     this.onTap,
     this.textColor = Colors.white,

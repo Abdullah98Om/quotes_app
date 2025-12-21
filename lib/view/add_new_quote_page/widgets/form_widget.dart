@@ -21,7 +21,7 @@ class FormWidget extends StatelessWidget {
           title: "Quote",
           hint: "Typing something inspiring...",
         ),
-        SizedBox(height: 32),
+        const SizedBox(height: 32),
         MyTextFormField(
           textEditingController: authorController,
           icon: Icons.person,

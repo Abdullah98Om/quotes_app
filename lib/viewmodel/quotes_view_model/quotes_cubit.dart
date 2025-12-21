@@ -11,6 +11,7 @@ class QuotesCubit extends Cubit<QuotesState> {
   }
 
   void getAllQuotes() async {
+    emit(QuotesLoadingState());
     final response = await _quotesService.getAllQuotes();
     response.fold(
       (error) {

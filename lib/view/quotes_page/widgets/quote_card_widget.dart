@@ -37,7 +37,7 @@ class QuoteCardWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  '${quote.content}',
+                  quote.content,
 
                   maxLines: 3,
 
@@ -49,7 +49,7 @@ class QuoteCardWidget extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width,
                   child: Text(
@@ -67,13 +67,13 @@ class QuoteCardWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Icon(Icons.favorite, color: AppColor.grayColor),
-                    SizedBox(width: 8),
-                    Icon(Icons.share, color: AppColor.grayColor),
+                    const Icon(Icons.favorite, color: AppColor.grayColor),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.share, color: AppColor.grayColor),
                   ],
                 ),
               ],
